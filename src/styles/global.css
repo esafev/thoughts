@@ -24,6 +24,8 @@
   --theme-sub-text: light-dark(var(--color-sky-gray), var(--color-klein-gray));
   --theme-link-underline: var(--theme-sub-text);
   --theme-code-block: light-dark(var(--color-sky-medium), var(--color-klein-medium));
+  --theme-grain-blend: multiply;
+  --theme-grain-opacity: 0.2;
 
   color-scheme: light dark;
   color: var(--theme-text);
@@ -35,6 +37,14 @@
 
   hyphens: auto;
   text-wrap-style: pretty;
+}
+
+/* Blend modes and opacity can't go through light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme-grain-blend: soft-light;
+    --theme-grain-opacity: 0.5;
+  }
 }
 
 ::selection {
@@ -87,6 +97,19 @@ body {
   font-size: 13px;
   max-width: 60em;
   padding: 7em;
+}
+
+/* Matte e-ink grain over the whole page, text itself stays crisp */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background-image: url('/textures/grain.svg');
+  mix-blend-mode: var(--theme-grain-blend);
+  opacity: var(--theme-grain-opacity);
 }
 
 @media (width <= 480px) {
